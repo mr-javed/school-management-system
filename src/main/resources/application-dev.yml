@@ -1,0 +1,49 @@
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: false
+  cache:
+    type: ${CACHE_TYPE:simple}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,mappings
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.school.backend: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.security: ${LOG_LEVEL_SECURITY:INFO}
+
+app:
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+  bootstrap-admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:true}
+  automation:
+    enabled: ${AUTOMATION_ENABLED:true}
+  backup:
+    enabled: ${BACKUP_ENABLED:false}
+  ai:
+    enabled: ${AI_ENABLED:false}
+  payment:
+    default-gateway: ${PAYMENT_DEFAULT_GATEWAY:offline}

@@ -1,0 +1,35 @@
+﻿# Maven / Java build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+
+# Uploads & runtime files
+uploads/*
+!uploads/.gitkeep
+
+# IDE & Editor files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini

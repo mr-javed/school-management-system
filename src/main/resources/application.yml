@@ -1,0 +1,174 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  application:
+    name: ${APP_NAME:school-management-backend}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:school_management}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        "format_sql": true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: ${REDIS_TIMEOUT_MS:3000}ms
+  cache:
+    type: ${CACHE_TYPE:redis}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:10MB}
+      max-request-size: ${MAX_REQUEST_SIZE:25MB}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLE:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE:health,info}
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.school.backend: ${LOG_LEVEL_APP:INFO}
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:INFO}
+    org.hibernate.orm.jdbc.bind: ${LOG_LEVEL_SQL_BIND:INFO}
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  i18n:
+    default-locale: ${APP_DEFAULT_LOCALE:en}
+    supported-locales: ${APP_SUPPORTED_LOCALES:en,hi}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+  audit:
+    enabled: ${AUDIT_LOG_ENABLED:true}
+  export:
+    default-format: ${REPORT_DEFAULT_FORMAT:pdf}
+  async:
+    core-pool-size: ${ASYNC_CORE_POOL_SIZE:4}
+    max-pool-size: ${ASYNC_MAX_POOL_SIZE:16}
+    queue-capacity: ${ASYNC_QUEUE_CAPACITY:200}
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-strong-256-bit-secret-key-for-voithox-school-2026}
+    issuer: ${JWT_ISSUER_URI:${JWT_ISSUER:https://voithox.com}}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:${CORS_ALLOWED_ORIGINS:http://localhost:3000}}
+  frontend:
+    origin: ${FRONTEND_URL:${FRONTEND_ORIGIN:http://localhost:3000}}
+    oauth2-redirect-url: ${OAUTH2_REDIRECT_URI:${FRONTEND_REDIRECT_URL:http://localhost:3000/oauth2/callback}}
+  oauth2:
+    google-enabled: ${OAUTH2_GOOGLE_ENABLED:false}
+  media:
+    storage-provider: ${STORAGE_PROVIDER:local}
+    upload-dir: ${UPLOAD_DIR:${MEDIA_UPLOAD_DIR:./uploads}}
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:http://localhost:8080/uploads}
+  bootstrap-admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:true}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:admin@voithox.com}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:Admin@12345}
+    full-name: ${BOOTSTRAP_ADMIN_FULL_NAME:${BOOTSTRAP_ADMIN_NAME:SUPER_ADMIN}}
+  verification:
+    base-url: ${CERTIFICATE_VERIFY_BASE_URL:${VERIFICATION_BASE_URL:http://localhost:8080/api/v1/certificates/verify}}
+  automation:
+    enabled: ${AUTOMATION_ENABLED:true}
+  backup:
+    enabled: ${BACKUP_ENABLED:${DB_BACKUP_ENABLED:false}}
+    storage-provider: ${BACKUP_STORAGE_PROVIDER:local}
+    dir: ${BACKUP_LOCAL_DIR:${DB_BACKUP_DIR:./backups}}
+    mysqldump-path: ${MYSQLDUMP_PATH:mysqldump}
+    retention-days: ${BACKUP_RETENTION_DAYS:${DB_BACKUP_RETENTION_DAYS:14}}
+    cron: ${BACKUP_CRON:0 0 2 * * *}
+  messaging:
+    mail:
+      enabled: ${MAIL_ENABLED:false}
+      from: ${MAIL_FROM:no-reply@example.com}
+    sms:
+      enabled: ${SMS_ENABLED:false}
+      provider: ${SMS_PROVIDER:custom}
+      api-url: ${SMS_API_URL:}
+      api-key: ${SMS_API_KEY:}
+      sender-id: ${SMS_SENDER_ID:SCHSMS}
+    whatsapp:
+      enabled: ${WHATSAPP_ENABLED:false}
+      api-url: ${WHATSAPP_API_URL:}
+      access-token: ${WHATSAPP_ACCESS_TOKEN:}
+      phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    # Legacy aliases kept for existing gateway classes
+    sms-webhook-url: ${SMS_API_URL:${SMS_WEBHOOK_URL:}}
+    whatsapp-webhook-url: ${WHATSAPP_API_URL:${WHATSAPP_WEBHOOK_URL:}}
+    api-key: ${SMS_API_KEY:${MESSAGING_API_KEY:}}
+  payment:
+    default-gateway: ${PAYMENT_DEFAULT_GATEWAY:offline}
+    currency: ${PAYMENT_CURRENCY:INR}
+    razorpay-enabled: ${RAZORPAY_ENABLED:false}
+    razorpay-key-id: ${RAZORPAY_KEY_ID:}
+    razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  ai:
+    enabled: ${AI_ENABLED:false}
+    default-provider: ${AI_DEFAULT_PROVIDER:gemini}
+    request-timeout-ms: ${AI_REQUEST_TIMEOUT_MS:30000}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    openai-compatible:
+      base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com/v1}
+      api-key: ${OPENAI_COMPAT_API_KEY:}
+      model: ${OPENAI_COMPAT_MODEL:}
+    # Legacy aliases kept for existing AiProviderService
+    api-url: ${OPENAI_COMPAT_BASE_URL:${AI_API_URL:}}
+    api-key: ${GEMINI_API_KEY:${AI_API_KEY:}}
+    model: ${GEMINI_MODEL:${AI_MODEL:gemini-3.5-flash-lite}}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: google-oauth
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
